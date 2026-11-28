@@ -175,3 +175,16 @@ This is historical anonymized marketplace data. The findings describe the observ
 Dataset: Olist Brazilian E-Commerce Public Dataset
 
 https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+
+## Excel companion workbook
+
+The Excel extension applies recent Excel learning to the same source-backed Olist case study. It uses the project's published aggregates and keeps the original metric definitions and evidence limits.
+
+- [Download the five-sheet Excel workbook](excel/Olist-Ecommerce-Excel-Companion.xlsx)
+- [View the Excel companion project report](excel/Olist-Ecommerce-Excel-Companion-Report.pdf)
+- [Workbook guide and metric boundaries](excel/README.md)
+- [Monthly aggregates](excel/monthly-aggregates.csv) · [Top-12 category aggregates](excel/category-aggregates.csv) · [Customer-state aggregates](excel/state-aggregates.csv)
+
+The workbook includes formula-backed revenue/order calculations, monthly change and category-share measures, tie-out checks, Excel tables, filters, conditional formatting and two charts. It reconciles monthly merchandise revenue to R$13,494,400.74 across 98,199 eligible orders. November 2016 remains blank because no aggregate row exists; September 2016, December 2016 and September 2018 are sparse months and should not be read as stable trend points.
+
+No raw order-level records are redistributed. The source order-items table does not include quantity, and the workbook does not claim profit or margin. Freight stays a separate logistics measure.

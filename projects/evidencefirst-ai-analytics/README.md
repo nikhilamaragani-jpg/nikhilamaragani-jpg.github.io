@@ -2,7 +2,7 @@
 
 **A self-directed analytics product prototype that keeps metric calculation deterministic and uses AI only to interpret a small, traceable evidence packet.**
 
-[Open the interactive demonstration](./index.html) · [Browse the source](.) · [Ollama chat API](https://docs.ollama.com/api/chat)
+[Open the interactive demonstration](./index.html) · [Read the project report](./docs/project-report.md) · [Browse the source](.) · [Ollama chat API](https://docs.ollama.com/api/chat)
 
 ## Why this project
 
@@ -27,10 +27,10 @@ Evidence-ID checks + human review
 ### What the prototype demonstrates
 
 - Browser dashboard with local CSV import, category/region filters, KPI cards, monthly trend, category comparison, and visible quality flags.
-- CSV contract checks for required columns, missing fields, invalid dates, duplicate order IDs, nonnumeric values, negative sales/costs, and nonpositive units.
+- CSV contract checks for required columns, normalized duplicate headers, malformed row widths, missing fields, strict YYYY-MM-DD dates, duplicate order IDs, blank/non-finite numeric values, negative sales/costs, and nonpositive units.
 - A clear population rule: every row with a duplicate `order_id` is excluded; only quality-cleared rows contribute to the KPIs.
 - Python analytics with explicit metric definitions and category/month summaries.
-- An optional local-model workflow that sends aggregated metrics only, asks for structured JSON, rejects unknown evidence IDs, and rejects numeric claims in model-written claim text. Numeric values remain calculated by Python.
+- An optional local-model workflow that sends aggregated metrics only, asks for structured JSON, rejects unknown evidence IDs, and rejects digit-based numeric assertions in generated summaries, claims, supporting text, and content assets. Numeric values remain calculated by Python.
 - Evidence-linked content drafts: a stakeholder summary and short faceless-video voiceover script. The optional model must cite known evidence IDs and avoid new numeric claims; offline mode demonstrates the same formats without pretending to be AI-generated.
 - A local deterministic mode to reproduce the report without a model.
 
@@ -51,6 +51,7 @@ The core analysis uses only Python's standard library.
 ```bash
 python generate_sample.py
 python app.py --input sample_data.csv --offline --output evidence_report.json
+python -m unittest -v test_app.py
 ```
 
 For optional AI interpretation, install and start Ollama locally, download a model supported by your computer, and use its exact local model name:
@@ -75,10 +76,14 @@ Replace `MODEL_NAME` with the exact local model name shown by `ollama list`. The
 
 The workflow does not infer causality, forecasts, market benchmarks, or business targets from this sample. It keeps observed measurements separate from explanations and suggested next checks.
 
+## Verification
+
+The offline CLI was run against the included sample and generated a JSON evidence report. Seven automated tests passed for sample reconciliation, non-finite and blank numeric values, strict dates, malformed CSV headers and row widths, and numeric model-claim rejection. Browser JavaScript passed a syntax check. The optional live Ollama path was not run during this review.
+
 ## Data and limitations
 
 - `sample_data.csv` is synthetic, reproducibly generated, and contains no personal information.
-- Four deliberately inserted exception rows demonstrate the quality controls. One duplicates an existing order ID, so both copies are excluded.
+- Four inserted exception cases trigger five flagged rows. One duplicates an existing order ID, so both copies are excluded.
 - The browser demonstration uses deterministic calculations and does not call an AI model.
 - The offline narrative and content assets are deterministic demonstrations, not LLM responses.
 - The optional Ollama path has not been run against a live model in this environment. Model output quality and speed vary by model and hardware.

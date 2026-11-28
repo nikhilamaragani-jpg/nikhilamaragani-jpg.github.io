@@ -5,25 +5,32 @@ let currentFile = "synthetic sample";
 let evidencePrompt = "";
 
 function parseCSV(text) {
-  const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter((line) => line.trim().length);
-  if (!lines.length) return [];
-  const splitLine = (line) => {
-    const cells = []; let value = ""; let quoted = false;
-    for (let i = 0; i < line.length; i++) {
-      const char = line[i];
-      if (char === '"' && quoted && line[i + 1] === '"') { value += '"'; i++; }
-      else if (char === '"') quoted = !quoted;
-      else if (char === "," && !quoted) { cells.push(value); value = ""; }
-      else value += char;
-    }
-    cells.push(value);
-    return cells;
-  };
-  const headers = splitLine(lines[0]).map((h) => h.trim().toLowerCase());
+  const source = text.replace(/^\uFEFF/, "");
+  if (!source.trim()) return [];
+  const records = []; let row = []; let value = ""; let quoted = false;
+  for (let i = 0; i < source.length; i++) {
+    const char = source[i];
+    if (char === '"' && quoted && source[i + 1] === '"') { value += '"'; i++; }
+    else if (char === '"' && quoted) quoted = false;
+    else if (char === '"' && !quoted && value === "") quoted = true;
+    else if (char === "," && !quoted) { row.push(value); value = ""; }
+    else if ((char === "\n" || char === "\r") && !quoted) {
+      row.push(value); value = "";
+      if (row.some((cell) => cell.trim() !== "")) records.push(row);
+      row = [];
+      if (char === "\r" && source[i + 1] === "\n") i++;
+    } else value += char;
+  }
+  if (quoted) throw new Error("The CSV has an unclosed quoted field.");
+  row.push(value); if (row.some((cell) => cell.trim() !== "")) records.push(row);
+  if (!records.length) return [];
+  const headers = records[0].map((h) => h.trim().toLowerCase());
+  if (new Set(headers).size !== headers.length) throw new Error("CSV column names must be unique after trimming and case normalization.");
   const absent = REQUIRED.filter((key) => !headers.includes(key));
   if (absent.length) throw new Error(`Required columns not found: ${absent.join(", ")}. Expected: ${REQUIRED.join(", ")}.`);
-  return lines.slice(1).map((line) => {
-    const cells = splitLine(line); const row = {};
+  return records.slice(1).map((cells, index) => {
+    if (cells.length !== headers.length) throw new Error(`Malformed CSV record ${index + 2}: expected ${headers.length} columns but found ${cells.length}.`);
+    const row = {};
     headers.forEach((header, index) => { row[header] = (cells[index] ?? "").trim(); });
     return row;
   });
@@ -39,8 +46,10 @@ function assess(rows) {
     if (!row.order_id || !row.order_date || !row.region || !row.category) { errors.missing++; ok = false; }
     if (ids.get(row.order_id) > 1) { errors.duplicate++; ok = false; }
     const date = new Date(`${row.order_date}T00:00:00Z`);
-    if (!row.order_date || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== row.order_date) { errors.invalidDate++; ok = false; }
-    const net = Number(row.net_sales); const cost = Number(row.cost); const units = Number(row.units);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(row.order_date) || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== row.order_date) { errors.invalidDate++; ok = false; }
+    const rawNumbers = [row.net_sales, row.cost, row.units];
+    const numbers = rawNumbers.map((value) => value.trim() === "" ? Number.NaN : Number(value));
+    const [net, cost, units] = numbers;
     if (!Number.isFinite(net) || !Number.isFinite(cost) || !Number.isFinite(units) || net < 0 || cost < 0 || units <= 0) { errors.invalidValues++; ok = false; }
     if (ok) valid.push({ ...row, order_date: date, net_sales: net, cost, units });
   }
@@ -180,4 +189,5 @@ fetch("sample_data.csv", { cache: "no-store" })
   .then((response) => { if (!response.ok) throw new Error("Could not load the sample CSV. Open this page from the portfolio site or use a local web server."); return response.text(); })
   .then((text) => loadText(text,"synthetic sample"))
   .catch((error) => { $("status-line").textContent = error.message; });
+
 

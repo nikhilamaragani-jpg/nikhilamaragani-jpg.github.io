@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+import math
 import re
 import sys
 from collections import Counter, defaultdict
@@ -17,11 +18,20 @@ REQUIRED = ("order_id", "order_date", "region", "category", "net_sales", "cost",
 def load_rows(path):
     with Path(path).open("r", encoding="utf-8-sig", newline="") as source:
         reader = csv.DictReader(source)
-        headers = {str(header or "").strip().lower() for header in (reader.fieldnames or [])}
+        raw_headers = reader.fieldnames or []
+        normalized = [str(header or "").strip().lower() for header in raw_headers]
+        if len(normalized) != len(set(normalized)):
+            raise ValueError("CSV column names must be unique after trimming and case normalization.")
+        headers = set(normalized)
         missing = sorted(set(REQUIRED) - headers)
         if missing:
             raise ValueError("Missing required CSV columns: " + ", ".join(missing))
-        return [{str(k).strip().lower(): (v or "").strip() for k,v in row.items()} for row in reader]
+        rows = []
+        for row in reader:
+            if None in row:
+                raise ValueError(f"Malformed CSV row near line {reader.line_num}: more values than header columns.")
+            rows.append({str(k).strip().lower(): (v or "").strip() for k,v in row.items()})
+        return rows
 
 
 def analyze(rows):
@@ -36,11 +46,13 @@ def analyze(rows):
             issues["duplicate_order_id"] += 1; valid = False
         try:
             date = datetime.strptime(row.get("order_date", ""), "%Y-%m-%d").date()
+            if date.isoformat() != row.get("order_date", ""):
+                raise ValueError("date must use YYYY-MM-DD")
         except ValueError:
             issues["invalid_date"] += 1; valid = False; date = None
         try:
             net = float(row.get("net_sales", "")); cost = float(row.get("cost", "")); units = float(row.get("units", ""))
-            if net < 0 or cost < 0 or units <= 0:
+            if not all(math.isfinite(value) for value in (net, cost, units)) or net < 0 or cost < 0 or units <= 0:
                 raise ValueError("negative or zero business value")
         except (TypeError, ValueError):
             issues["invalid_sales_cost_or_units"] += 1; valid = False
@@ -85,6 +97,8 @@ def validate_model_output(text, evidence):
         raise ValueError(f"The local model did not return valid JSON: {exc}")
     if not isinstance(result, dict) or not isinstance(result.get("summary"), str) or not isinstance(result.get("insights"), list):
         raise ValueError("Expected JSON with a text summary and an insights list.")
+    if not result["summary"].strip() or re.search(r"\d", result["summary"]):
+        raise ValueError("The model summary is empty or contains a numeric assertion; keep numeric values in the calculated evidence only.")
     known_ids = set(evidence)
     accepted = []
     for item in result["insights"][:5]:
@@ -95,7 +109,11 @@ def validate_model_output(text, evidence):
             continue
         if re.search(r"\d", item["claim"]):
             continue  # Numeric assertions are displayed from Python's calculations, never model prose.
-        accepted.append({"claim":item["claim"],"evidence_ids":ids,"possible_explanation":str(item.get("possible_explanation","")),"next_check":str(item.get("next_check",""))})
+        explanation = str(item.get("possible_explanation", ""))
+        next_check = str(item.get("next_check", ""))
+        if re.search(r"\d", explanation) or re.search(r"\d", next_check):
+            continue
+        accepted.append({"claim":item["claim"].strip(),"evidence_ids":ids,"possible_explanation":explanation.strip(),"next_check":next_check.strip()})
     if not accepted:
         raise ValueError("No model insight passed evidence-ID and numeric-claim checks; review the raw response before using it.")
     assets = []
@@ -107,8 +125,9 @@ def validate_model_output(text, evidence):
             continue
         if re.search(r"\d", asset["text"]):
             continue
-        assets.append({"format":str(asset.get("format", "content")),"text":asset["text"],"evidence_ids":ids})
-    return {"summary":result["summary"],"insights":accepted,"content_assets":assets,"caveats":[str(x) for x in result.get("caveats",[])[:5]]}
+        assets.append({"format":str(asset.get("format", "content")).strip(),"text":asset["text"].strip(),"evidence_ids":ids})
+    caveats = [str(item).strip() for item in result.get("caveats", [])[:5] if isinstance(item, str) and not re.search(r"\d", item)]
+    return {"summary":result["summary"].strip(),"insights":accepted,"content_assets":assets,"caveats":caveats}
 
 
 def local_ollama_narrative(evidence, model, endpoint, timeout):
@@ -168,4 +187,5 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 
