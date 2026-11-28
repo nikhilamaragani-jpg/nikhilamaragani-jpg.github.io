@@ -28,7 +28,7 @@ The portfolio is evidence-first: learning milestones support the profile, while 
 
 ### E-Commerce Operations & Customer Intelligence
 
-An integrated **Data Analyst + Power BI Analyst** case study built from the real Olist Brazilian E-Commerce Public Dataset.
+A self-directed **Data Analyst + Power BI Analyst** case study using the historical Olist Brazilian E-Commerce Public Dataset; it is not client work.
 
 The flagship project demonstrates:
 
@@ -80,6 +80,7 @@ https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 Beginner-to-intermediate workbook using synthetic retail rows to show lookup logic, formula-led margin analysis, quality flags, and monthly/category summaries. The data and target assumptions are labeled synthetic/illustrative.
 
 - Workbook: `projects/excel-retail-analysis/Retail-Performance-Analysis.xlsx`
+- Project report: `projects/excel-retail-analysis/docs/project-report.md`
 - Method: `projects/excel-retail-analysis/README.md`
 
 ### EvidenceFirst — AI-Assisted Analytics Workbench
@@ -87,6 +88,7 @@ Beginner-to-intermediate workbook using synthetic retail rows to show lookup log
 Self-directed analytics product prototype with CSV quality checks, deterministic KPI calculations, aggregate-only AI evidence packets, structured local-model output checks, and human review. The public browser demo does not call an AI model; optional inference is local through Ollama.
 
 - Interactive demo: `projects/evidencefirst-ai-analytics/index.html`
+- Project report: `projects/evidencefirst-ai-analytics/docs/project-report.md`
 - Architecture and limitations: `projects/evidencefirst-ai-analytics/README.md`
 
 ## Recent learning milestones
