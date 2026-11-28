@@ -70,6 +70,9 @@ projects/ecommerce-operations-intelligence/dashboard/index.html
 **Project documentation:**  
 projects/ecommerce-operations-intelligence/README.md
 
+**Excel workbook + evidence report:**  
+[Download the workbook](projects/ecommerce-operations-intelligence/excel/Olist-Ecommerce-Excel-Companion.xlsx) · [Read the project report](projects/ecommerce-operations-intelligence/excel/Olist-Ecommerce-Excel-Companion-Report.pdf)
+
 **Source dataset:**  
 https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 
@@ -80,6 +83,8 @@ https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 Beginner-to-intermediate workbook using synthetic retail rows to show lookup logic, formula-led margin analysis, quality flags, and monthly/category summaries. The data and target assumptions are labeled synthetic/illustrative.
 
 - Workbook: `projects/excel-retail-analysis/Retail-Performance-Analysis.xlsx`
+
+The flagship Olist case also has a real-data Excel companion with formula-based reconciliations and a separate evidence report.
 - Project report: `projects/excel-retail-analysis/docs/project-report.md`
 - Method: `projects/excel-retail-analysis/README.md`
 
