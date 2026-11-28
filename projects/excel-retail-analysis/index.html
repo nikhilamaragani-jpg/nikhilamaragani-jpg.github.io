@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A self-directed Excel retail analysis using 124 synthetic order rows to practice formulas, lookups, data-quality checks, and dashboard reporting." />
+  <meta name="author" content="Amaragani Nikhil Sai" />
+  <meta name="theme-color" content="#f6f8f5" />
+  <meta property="og:title" content="Retail Performance Analysis | Excel" />
+  <meta property="og:description" content="A transparent Excel case study: synthetic retail data, formula-led analysis, and explicit data-quality rules." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nikhilamaragani-jpg.github.io/projects/excel-retail-analysis/" />
+  <meta property="og:image" content="https://nikhilamaragani-jpg.github.io/assets/images/profile.jpg" />
+  <link rel="canonical" href="https://nikhilamaragani-jpg.github.io/projects/excel-retail-analysis/" />
+  <title>Retail Performance Analysis | Excel — Amaragani Nikhil Sai</title>
+  <link rel="stylesheet" href="../../styles.css" />
+  <style>
+    .excel-hero { padding: clamp(4rem, 9vw, 7rem) 0 3rem; }
+    .excel-hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+    .excel-hero h1 { max-width: 780px; margin-bottom: 1.3rem; font-size: clamp(2.8rem, 6.3vw, 5.4rem); line-height: 1.02; letter-spacing: -.07em; }
+    .excel-hero h1 span { color: var(--green); font-family: var(--serif); font-style: italic; font-weight: 400; }
+    .excel-lede { max-width: 680px; margin-bottom: 1.5rem; color: var(--ink-soft); font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.75; }
+    .excel-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+    .excel-actions .button { min-height: 48px; }
+    .excel-actions .button-text { text-decoration: underline; text-underline-offset: .25em; }
+    .snapshot { padding: clamp(1.4rem, 3vw, 2rem); color: #f3f7ee; background: linear-gradient(145deg,#17382f,#10251f 76%); border: 1px solid rgba(25,66,54,.22); box-shadow: 0 24px 60px rgba(25,43,39,.15); }
+    .snapshot-label { color: #b9f16a; font: 500 .68rem/1.4 var(--mono); letter-spacing: .13em; }
+    .snapshot h2 { margin: .65rem 0 1.3rem; font-size: 1.55rem; font-weight: 550; letter-spacing: -.035em; }
+    .snapshot-metrics { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid rgba(223,236,224,.18); border-bottom: 1px solid rgba(223,236,224,.18); }
+    .snapshot-metrics div { padding: 1rem .6rem 1rem 0; }
+    .snapshot-metrics div + div { padding-left: .8rem; border-left: 1px solid rgba(223,236,224,.18); }
+    .snapshot-metrics strong,.snapshot-metrics span { display: block; }
+    .snapshot-metrics strong { color: #f4f7ed; font-size: clamp(1.5rem,3vw,2.2rem); font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .snapshot-metrics span { margin-top: .3rem; color: #c1cec3; font: 500 .57rem/1.4 var(--mono); letter-spacing: .07em; }
+    .snapshot-note { margin: 1rem 0 0; color: #c1cec3; font-size: .82rem; }
+    .excel-strip { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .8rem 2rem; padding: 1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); font: 500 .65rem/1.5 var(--mono); letter-spacing: .07em; }
+    .excel-section { padding: clamp(4rem,8vw,6.5rem) 0; }
+    .excel-section-white { background: var(--white); }
+    .excel-section-heading { max-width: 780px; margin-bottom: 2.3rem; }
+    .excel-section-heading h2 { margin-bottom: .8rem; font-size: clamp(2rem,4vw,3.3rem); line-height: 1.1; letter-spacing: -.055em; }
+    .excel-section-heading p:last-child { color: var(--muted); }
+    .workflow-grid,.skill-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+    .workflow-card,.skill-card { padding: 1.4rem; background: var(--paper); border: 1px solid var(--line); }
+    .workflow-card .step { color: var(--green); font: 500 .67rem var(--mono); letter-spacing: .12em; }
+    .workflow-card h3,.skill-card h3 { margin: .6rem 0 .45rem; font-size: 1.15rem; letter-spacing: -.025em; }
+    .workflow-card p,.skill-card p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .skill-card code { color: var(--ink); font: 600 .85rem var(--mono); }
+    .quality-note { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; margin-top: 1.2rem; padding: 1.35rem 1.5rem; color: var(--ink-soft); background: #eef3e9; border-left: 3px solid var(--green); }
+    .quality-note strong { color: var(--ink); }
+    .quality-note p { margin: 0; }
+    .boundary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem,6vw,5rem); }
+    .boundary-grid h2 { font-size: clamp(2rem,4vw,3.2rem); line-height: 1.1; letter-spacing: -.05em; }
+    .boundary-list { margin: 0; padding-left: 1.2rem; color: var(--muted); }
+    .boundary-list li + li { margin-top: .7rem; }
+    .excel-footer { padding: 2rem 0 3rem; border-top: 1px solid var(--line); }
+    .excel-footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; color: var(--muted); font-size: .82rem; }
+    @media (max-width:760px) {
+      .excel-hero-grid,.boundary-grid { grid-template-columns: 1fr; }
+      .workflow-grid,.skill-grid { grid-template-columns: 1fr; }
+      .excel-hero { padding-top: 3.2rem; }
+      .excel-hero h1 { font-size: clamp(2.8rem,12vw,4.2rem); }
+      .snapshot-metrics span { font-size: .52rem; }
+    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../../index.html#home" aria-label="Amaragani Nikhil Sai, home">NA<span>.</span></a>
+      <nav class="nav" aria-label="Project navigation">
+        <a href="../../index.html#learning-lab">Learning Lab</a>
+        <a href="../../index.html#featured-project">Flagship project</a>
+      </nav>
+      <a class="header-link" href="README.md">Project method <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="excel-hero container">
+      <div class="excel-hero-grid">
+        <div>
+          <p class="eyebrow">LEARNING LAB / EXCEL ANALYSIS / BEGINNER–INTERMEDIATE</p>
+          <h1>Retail performance, built on <span>clean inputs.</span></h1>
+          <p class="excel-lede">A self-directed Excel case study that moves from order-level data to clear monthly and category summaries—while making input issues visible before they reach the dashboard.</p>
+          <div class="excel-actions">
+            <a class="button button-primary" href="Retail-Performance-Analysis.xlsx" download>Download the workbook <span aria-hidden="true">↓</span></a>
+            <a class="button button-text" href="README.md">Read the method <span aria-hidden="true">↗</span></a>
+            <a class="button button-text" href="../../index.html#learning-lab">Back to the portfolio <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <aside class="snapshot" aria-label="Synthetic workbook summary">
+          <span class="snapshot-label">WORKBOOK SNAPSHOT</span>
+          <h2>Quality checks come before KPI totals.</h2>
+          <div class="snapshot-metrics">
+            <div><strong>124</strong><span>SYNTHETIC ROWS</span></div>
+            <div><strong>119</strong><span>QUALITY-CLEARED</span></div>
+            <div><strong>5</strong><span>FLAGGED FOR REVIEW</span></div>
+          </div>
+          <p class="snapshot-note">Practice data only. The counts describe this workbook, not a real retailer.</p>
+        </aside>
+      </div>
+      <div class="excel-strip" aria-label="Project tools and scope">
+        <span>EXCEL TABLES · FORMULAS · LOOKUPS · CHARTS</span>
+        <span>SELF-DIRECTED · SYNTHETIC DATA · NO CLIENT CLAIMS</span>
+      </div>
+    </section>
+
+    <section class="excel-section excel-section-white">
+      <div class="container">
+        <div class="excel-section-heading">
+          <p class="eyebrow">THE ANALYST WORKFLOW</p>
+          <h2>From a row-level check to a readable summary.</h2>
+          <p>The workbook keeps its assumptions and calculation path visible, so a reviewer can follow how each summary is built.</p>
+        </div>
+        <div class="workflow-grid">
+          <article class="workflow-card">
+            <span class="step">01 / PROFILE</span>
+            <h3>Review the inputs</h3>
+            <p>Use a structured Orders table, filters, and frozen headers to inspect order IDs, dates, regions, quantities, discounts, and categories.</p>
+          </article>
+          <article class="workflow-card">
+            <span class="step">02 / VALIDATE</span>
+            <h3>Flag exceptions explicitly</h3>
+            <p>Formula-based checks identify duplicate IDs, zero units, an out-of-range discount, and a missing region. Exceptions stay visible for review.</p>
+          </article>
+          <article class="workflow-card">
+            <span class="step">03 / CALCULATE</span>
+            <h3>Build traceable measures</h3>
+            <p>Calculated columns derive sales, discount, cost of goods, gross profit, and gross margin. Category assumptions are kept on a separate Targets sheet.</p>
+          </article>
+          <article class="workflow-card">
+            <span class="step">04 / COMMUNICATE</span>
+            <h3>Summarize for a decision</h3>
+            <p>Monthly and category views use quality-cleared rows, clear number formats, conditional formatting, and line and bar charts.</p>
+          </article>
+        </div>
+        <aside class="quality-note">
+          <span aria-hidden="true">↳</span>
+          <p><strong>Data-quality rule:</strong> all five affected rows—including both rows in the duplicate pair—are flagged and excluded from summary KPIs. The workbook exposes those cases instead of silently correcting them.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="excel-section">
+      <div class="container">
+        <div class="excel-section-heading">
+          <p class="eyebrow">SKILLS DEMONSTRATED</p>
+          <h2>Excel techniques applied in context.</h2>
+          <p>These are practical course-level skills demonstrated in one documented exercise, not a claim of advanced or professional Excel expertise.</p>
+        </div>
+        <div class="skill-grid">
+          <article class="skill-card"><h3>Formula logic</h3><p><code>IF</code> and <code>OR</code> for quality checks, calculated columns, and safe ratios.</p></article>
+          <article class="skill-card"><h3>Lookups and aggregation</h3><p><code>VLOOKUP</code> for illustrative target assumptions; <code>SUMIFS</code> and <code>COUNTIFS</code> for summaries.</p></article>
+          <article class="skill-card"><h3>Reporting structure</h3><p>Excel Tables, filters, frozen headers, date-based monthly views, and readable number formats.</p></article>
+          <article class="skill-card"><h3>Visual review</h3><p>Conditional formatting and line/bar charts to make patterns and exceptions easier to scan.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="excel-section excel-section-white">
+      <div class="container boundary-grid">
+        <div>
+          <p class="eyebrow">SCOPE &amp; TRANSPARENCY</p>
+          <h2>A learning project with clear evidence boundaries.</h2>
+        </div>
+        <div>
+          <ul class="boundary-list">
+            <li>All 124 order rows are synthetic; no customer or company data is included.</li>
+            <li>Category margin targets are illustrative practice assumptions, not observed business targets.</li>
+            <li>Values are illustrative units and are not presented as a currency or actual business results.</li>
+            <li>This is self-directed portfolio work, not client work or proof of production deployment.</li>
+            <li>The project applies skills from IBM’s Excel course and related digital badge; it does not imply completion of a full professional certificate.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="excel-footer">
+    <div class="container excel-footer-inner">
+      <span>Amaragani Nikhil Sai · Data Analyst Learning Lab</span>
+      <span><a href="../../index.html#learning-lab">Portfolio</a> · <a href="README.md">Method</a> · <a href="Retail-Performance-Analysis.xlsx">Workbook</a></span>
+    </div>
+  </footer>
+</body>
+</html>
