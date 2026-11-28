@@ -650,7 +650,6 @@ h1 span { color: var(--green); font-family: var(--serif); font-weight: 400; font
 @media(max-width:900px){.dashboard-suite-grid{grid-template-columns:1fr 1fr}.dashboard-suite-cta{align-items:flex-start;flex-direction:column}}
 @media(max-width:620px){.dashboard-suite-grid{grid-template-columns:1fr}.dashboard-suite-cta{padding:1rem}.dashboard-suite-cta strong{font-size:.92rem}}
 
-
 /* Restrained depth cues; reduced-motion preferences keep cards static. */
 @media (prefers-reduced-motion: no-preference) {
   .featured-project-card,
