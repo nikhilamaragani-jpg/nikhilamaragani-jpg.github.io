@@ -98,7 +98,17 @@ def validate_model_output(text, evidence):
         accepted.append({"claim":item["claim"],"evidence_ids":ids,"possible_explanation":str(item.get("possible_explanation","")),"next_check":str(item.get("next_check",""))})
     if not accepted:
         raise ValueError("No model insight passed evidence-ID and numeric-claim checks; review the raw response before using it.")
-    return {"summary":result["summary"],"insights":accepted,"caveats":[str(x) for x in result.get("caveats",[])[:5]]}
+    assets = []
+    for asset in result.get("content_assets", [])[:2]:
+        if not isinstance(asset, dict) or not isinstance(asset.get("text"), str):
+            continue
+        ids = asset.get("evidence_ids", [])
+        if not isinstance(ids, list) or not ids or any(identifier not in known_ids for identifier in ids):
+            continue
+        if re.search(r"\d", asset["text"]):
+            continue
+        assets.append({"format":str(asset.get("format", "content")),"text":asset["text"],"evidence_ids":ids})
+    return {"summary":result["summary"],"insights":accepted,"content_assets":assets,"caveats":[str(x) for x in result.get("caveats",[])[:5]]}
 
 
 def local_ollama_narrative(evidence, model, endpoint, timeout):
@@ -107,9 +117,11 @@ def local_ollama_narrative(evidence, model, endpoint, timeout):
         raise ValueError("For privacy, the Ollama endpoint must be an HTTP localhost address.")
     instructions = (
         "Interpret only the supplied aggregate evidence. Never invent values, benchmarks, causes, or forecasts. "
-        "Return JSON with keys summary, insights, caveats. Each insight must include claim, evidence_ids, "
+        "Return JSON with keys summary, insights, content_assets, caveats. Each insight must include claim, evidence_ids, "
         "possible_explanation, and next_check. Every insight needs at least one valid evidence ID. "
         "Do not include any digits or numeric claims in claim prose; the application displays computed values separately. "
+        "Include two content_assets: one stakeholder-ready summary and one short faceless-video voiceover script; "
+        "each needs format, text, and one or more evidence_ids. Do not put digits or numeric claims in asset text. "
         "Keep observed facts separate from hypotheses and recommended checks. If evidence is insufficient, say so.\n\n"
         "AGGREGATE EVIDENCE ONLY:\n" + json.dumps(evidence, ensure_ascii=False)
     )
@@ -127,7 +139,7 @@ def local_ollama_narrative(evidence, model, endpoint, timeout):
 def offline_narrative(analysis):
     facts=analysis["evidence"]
     top=facts["S01"]["value"]
-    return {"mode":"offline deterministic demo","summary":"The workflow calculated a quality-cleared baseline and prepared category and monthly evidence for analyst review.","insights":[{"claim":f"{top} is the leading category by net sales in this sample.","evidence_ids":["S01","S02"],"possible_explanation":"This describes observed ranking only; it does not identify a cause.","next_check":"Review the category mix and unit economics before making an operational recommendation."}],"caveats":["All sample data are synthetic.","The offline narrative is a deterministic demonstration, not an LLM response."]}
+    return {"mode":"offline deterministic demo","summary":"The workflow calculated a quality-cleared baseline and prepared category and monthly evidence for analyst review.","insights":[{"claim":f"{top} is the leading category by net sales in this sample.","evidence_ids":["S01","S02"],"possible_explanation":"This describes observed ranking only; it does not identify a cause.","next_check":"Review the category mix and unit economics before making an operational recommendation."}],"content_assets":[{"format":"stakeholder summary","text":f"The {top} category leads this synthetic sample by net sales. Review the category mix and unit economics before acting.","evidence_ids":["S01","S02"]},{"format":"faceless-video voiceover script","text":f"Here is a quick look at a synthetic retail dataset. The {top} category leads by net sales. That is an observed pattern, not a cause, so the next step is to check category mix and unit economics.","evidence_ids":["S01","S02"]}],"caveats":["All sample data are synthetic.","The offline narrative and content assets are deterministic demonstrations, not LLM responses."]}
 
 
 def main():
