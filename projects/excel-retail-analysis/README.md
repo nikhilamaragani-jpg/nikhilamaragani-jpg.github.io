@@ -2,7 +2,7 @@
 
 **Beginner-to-intermediate Excel case study built from 124 reproducible synthetic order rows.**
 
-[Download the workbook](./Retail-Performance-Analysis.xlsx) · [Open the interactive companion](../evidencefirst-ai-analytics/index.html)
+[Open the project page](./index.html) · [Download the workbook](./Retail-Performance-Analysis.xlsx) · [Open the interactive companion](../evidencefirst-ai-analytics/index.html)
 
 ## Business question
 
