@@ -73,6 +73,30 @@ projects/ecommerce-operations-intelligence/README.md
 **Source dataset:**  
 https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 
+## Recent applied analytics work
+
+### Retail Performance Analysis — Excel
+
+Beginner-to-intermediate workbook using synthetic retail rows to show lookup logic, formula-led margin analysis, quality flags, and monthly/category summaries. The data and target assumptions are labeled synthetic/illustrative.
+
+- Workbook: `projects/excel-retail-analysis/Retail-Performance-Analysis.xlsx`
+- Method: `projects/excel-retail-analysis/README.md`
+
+### EvidenceFirst — AI-Assisted Analytics Workbench
+
+Self-directed analytics product prototype with CSV quality checks, deterministic KPI calculations, aggregate-only AI evidence packets, structured local-model output checks, and human review. The public browser demo does not call an AI model; optional inference is local through Ollama.
+
+- Interactive demo: `projects/evidencefirst-ai-analytics/index.html`
+- Architecture and limitations: `projects/evidencefirst-ai-analytics/README.md`
+
+## Recent learning milestones
+
+- IBM Excel for Data Analysis: Essential Skills & Techniques · completed November 27, 2026 · [Coursera verification](https://coursera.org/verify/ZEC3MDF5NRNH)
+- IBM Digital Credential: Excel Essentials for Data Analytics · issued November 27, 2026 · [Credly badge](https://www.credly.com/badges/f4ff7e42-a934-477d-936f-c2402894925a)
+- BE10X Certified AI Product & Content Creation Specialist · Certificate of Mastery presented October 13, 2026
+
+**Career direction:** Data Analyst-first, then deeper AI-in-analytics, cloud analytics, and engineering foundations. Finance/FinTech and enterprise specialties are later extensions.
+
 ## Supporting work
 
 Earlier Computer Science and AI/ML projects remain available as supporting technical breadth. They are kept separate from the flagship analytics project and are not presented as professional client work.

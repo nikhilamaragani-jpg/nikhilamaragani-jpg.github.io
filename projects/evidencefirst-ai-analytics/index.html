@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="EvidenceFirst is an AI-assisted analytics workbench demonstrating local data quality checks, deterministic KPI calculations, and evidence-grounded insight workflows.">
+  <meta name="theme-color" content="#102b31">
+  <title>EvidenceFirst | AI-Assisted Analytics Workbench</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="EvidenceFirst home"><span class="brand-mark">EF</span><span>EvidenceFirst<small>ANALYTICS WORKBENCH</small></span></a>
+    <nav aria-label="Main navigation"><a href="#workbench">Workbench</a><a href="#method">Method</a><a href="#about">Project notes</a></nav>
+    <span class="local-pill"><i></i> Local-first demo</span>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">AI-ASSISTED DATA ANALYSIS · PRIVACY BY DESIGN</p>
+        <h1>Make the numbers<br><em>earn the story.</em></h1>
+        <p class="hero-lede">A practical analyst workflow that checks the data, calculates the KPIs, and gives AI a small, traceable evidence packet to interpret.</p>
+        <div class="hero-meta"><span>01 / PROFILE THE INPUT</span><span>02 / LOCK THE METRICS</span><span>03 / REVIEW THE NARRATIVE</span></div>
+        <a class="primary-link" href="#workbench">Open the workbench <span aria-hidden="true">↓</span></a>
+      </div>
+      <aside class="hero-visual" aria-label="Evidence-first workflow illustration">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="signal-panel"><div class="signal-head"><span>ANALYSIS PIPELINE</span><span class="signal-live"><i></i> RUNNABLE</span></div>
+          <div class="signal-step"><b>01</b><span>Local CSV</span><strong>raw rows stay here</strong></div>
+          <div class="signal-connector"></div>
+          <div class="signal-step"><b>02</b><span>Metric engine</span><strong>deterministic totals</strong></div>
+          <div class="signal-connector"></div>
+          <div class="signal-step active"><b>03</b><span>Evidence packet</span><strong>aggregates + IDs only</strong></div>
+          <div class="signal-foot"><span>INPUT</span><span>QUALITY</span><span>INSIGHT</span><span>REVIEW</span></div>
+        </div>
+        <div class="hero-note"><span>CONTROL POINT</span><b>AI explains.</b><b>The analyst verifies.</b></div>
+      </aside>
+    </section>
+
+    <section class="workbench wrap" id="workbench">
+      <div class="section-bar"><div><p class="eyebrow">INTERACTIVE DEMONSTRATION</p><h2>Explore the evidence</h2></div><span class="sample-tag"><i></i> Synthetic sample · 2025</span></div>
+      <div class="control-strip">
+        <label class="upload-control"><span class="upload-icon" aria-hidden="true">＋</span><span><b>Bring a CSV</b><small>Processed in this browser session</small></span><input id="file-input" type="file" accept=".csv,text/csv"></label>
+        <label class="select-control">Category<select id="category-filter"><option value="all">All categories</option></select></label>
+        <label class="select-control">Region<select id="region-filter"><option value="all">All regions</option></select></label>
+        <button class="quiet-button" id="reset-button" type="button">Reset sample</button>
+      </div>
+      <p class="status-line" id="status-line" role="status">Loading synthetic practice data…</p>
+      <div class="metric-grid" aria-label="Key performance indicators">
+        <article class="metric"><span>VALID ORDERS</span><strong id="metric-orders">—</strong><small>Unique, quality-cleared records</small></article>
+        <article class="metric"><span>NET SALES</span><strong id="metric-sales">—</strong><small>Sum of eligible order revenue</small></article>
+        <article class="metric"><span>GROSS PROFIT</span><strong id="metric-profit">—</strong><small>Net sales less cost of goods</small></article>
+        <article class="metric"><span>GROSS MARGIN</span><strong id="metric-margin">—</strong><small>Profit ÷ net sales</small></article>
+      </div>
+      <div class="analysis-grid">
+        <article class="panel chart-panel"><div class="panel-heading"><div><span class="panel-kicker">TREND</span><h3>Monthly sales and profit</h3></div><span class="mini-label">Illustrative units</span></div><canvas id="trend-chart" width="900" height="320" aria-label="Line chart of monthly sales and gross profit"></canvas><div class="legend"><span><i class="legend-sales"></i>Net sales</span><span><i class="legend-profit"></i>Gross profit</span></div></article>
+        <article class="panel evidence-panel"><div class="panel-heading"><div><span class="panel-kicker">DATA QUALITY</span><h3>Trust starts here</h3></div><span class="qa-count" id="qa-count">—</span></div><p class="panel-intro">Potential issues are shown before a metric reaches the narrative.</p><ul class="issue-list" id="issue-list"><li>Loading checks…</li></ul><div class="population-note" id="population-note">Only eligible rows contribute to the displayed results.</div></article>
+      </div>
+      <div class="analysis-grid lower-grid">
+        <article class="panel category-panel"><div class="panel-heading"><div><span class="panel-kicker">SEGMENT VIEW</span><h3>Category performance</h3></div><span class="mini-label">Sorted by net sales</span></div><div class="table-scroll"><table><thead><tr><th>Category</th><th>Orders</th><th>Net sales</th><th>Margin</th></tr></thead><tbody id="category-rows"><tr><td colspan="4">Loading…</td></tr></tbody></table></div></article>
+        <article class="panel ai-panel"><div class="panel-heading"><div><span class="panel-kicker">AI GOVERNANCE</span><h3>Build a grounded brief</h3></div><span class="guard-badge">AGGREGATES ONLY</span></div><p class="panel-intro">Create a compact prompt packet with computed metrics and evidence IDs. The public demo does not call a model or upload data.</p><button class="primary-button" id="build-brief" type="button">Prepare evidence packet <span aria-hidden="true">↗</span></button><div class="packet-box" id="packet-box" aria-live="polite"><span class="packet-placeholder">Your evidence packet will appear here.</span></div><button class="copy-button" id="copy-brief" type="button" disabled>Copy prompt</button><p class="privacy-note"><b>Privacy boundary:</b> only the optional local Python integration sends aggregated evidence to Ollama on your own machine. Raw records stay local.</p></article>
+      </div>
+    </section>
+
+    <section class="method wrap" id="method">
+      <div class="method-heading"><p class="eyebrow">THE ANALYST STAYS IN CONTROL</p><h2>Measure first.<br /><em>Interpret second.</em></h2><p>The model never owns the math. It receives prepared evidence, returns a structured interpretation, and still needs human review.</p></div>
+      <div class="method-steps"><article><span>01</span><h3>Profile</h3><p>Check required fields, types, duplicates, dates and impossible values.</p></article><article><span>02</span><h3>Calculate</h3><p>Compute sales, costs, margins and segment comparisons in code.</p></article><article><span>03</span><h3>Constrain</h3><p>Share aggregate facts with IDs—no customer-level rows or identifiers.</p></article><article><span>04</span><h3>Review</h3><p>Validate cited evidence and keep recommendations separate from observed facts.</p></article></div>
+    </section>
+
+    <section class="project-notes wrap" id="about">
+      <div><p class="eyebrow">PROJECT NOTES</p><h2>Built as a learning artifact.<br /><em>Designed for real work.</em></h2></div>
+      <div class="notes-copy"><p>This is a self-directed portfolio project, not a production service or client engagement. The interactive site runs deterministic calculations against synthetic data. The optional Python command-line companion can call a locally running Ollama model using aggregate evidence only.</p><div class="note-links"><a href="README.md">Read the implementation notes ↗</a><a href="https://docs.ollama.com/api/chat" target="_blank" rel="noreferrer">Ollama chat API reference ↗</a></div></div>
+    </section>
+  </main>
+  <footer><span>EvidenceFirst · AI-assisted analytics workbench</span><span>Designed &amp; built by Amaragani Nikhil Sai · 2026</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
+
