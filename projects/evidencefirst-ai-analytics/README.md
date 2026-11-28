@@ -31,6 +31,7 @@ Evidence-ID checks + human review
 - A clear population rule: every row with a duplicate `order_id` is excluded; only quality-cleared rows contribute to the KPIs.
 - Python analytics with explicit metric definitions and category/month summaries.
 - An optional local-model workflow that sends aggregated metrics only, asks for structured JSON, rejects unknown evidence IDs, and rejects numeric claims in model-written claim text. Numeric values remain calculated by Python.
+- Evidence-linked content drafts: a stakeholder summary and short faceless-video voiceover script. The optional model must cite known evidence IDs and avoid new numeric claims; offline mode demonstrates the same formats without pretending to be AI-generated.
 - A local deterministic mode to reproduce the report without a model.
 
 ## Try the public demonstration
@@ -79,6 +80,7 @@ The workflow does not infer causality, forecasts, market benchmarks, or business
 - `sample_data.csv` is synthetic, reproducibly generated, and contains no personal information.
 - Four deliberately inserted exception rows demonstrate the quality controls. One duplicates an existing order ID, so both copies are excluded.
 - The browser demonstration uses deterministic calculations and does not call an AI model.
+- The offline narrative and content assets are deterministic demonstrations, not LLM responses.
 - The optional Ollama path has not been run against a live model in this environment. Model output quality and speed vary by model and hardware.
 - This prototype is not a production data platform, a deployed LLM service, or a substitute for analyst review.
 
