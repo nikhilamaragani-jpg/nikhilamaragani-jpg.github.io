@@ -649,3 +649,61 @@ h1 span { color: var(--green); font-family: var(--serif); font-weight: 400; font
 .dashboard-suite-cta strong{display:block;max-width:760px;margin-top:.25rem;font-size:1rem}
 @media(max-width:900px){.dashboard-suite-grid{grid-template-columns:1fr 1fr}.dashboard-suite-cta{align-items:flex-start;flex-direction:column}}
 @media(max-width:620px){.dashboard-suite-grid{grid-template-columns:1fr}.dashboard-suite-cta{padding:1rem}.dashboard-suite-cta strong{font-size:.92rem}}
+
+/* Premium, restrained portfolio depth */
+.hero-visual {
+  perspective: 1100px;
+  isolation: isolate;
+}
+.real-project-card {
+  transform: translateZ(28px) rotateY(-2deg);
+  transform-style: preserve-3d;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
+  box-shadow: 0 30px 70px rgba(25,43,39,.18), 18px 18px 0 rgba(23,106,82,.055);
+}
+.portrait-stamp {
+  transform: translateZ(46px) translateY(-6px) rotateY(2deg);
+  transition: transform .35s cubic-bezier(.2,.7,.2,1);
+  box-shadow: 0 16px 38px rgba(25,43,39,.13), 8px 8px 0 rgba(185,241,106,.12);
+}
+.featured-project-card {
+  transform-style: preserve-3d;
+  box-shadow: 0 28px 70px rgba(25,43,39,.12), 12px 12px 0 rgba(23,106,82,.07);
+}
+.dashboard-suite-card,
+.technical-card,
+.skill-card,
+.credential {
+  transition: transform .24s ease, box-shadow .24s ease, background .24s ease;
+}
+.dashboard-suite-card:hover,
+.technical-card:hover,
+.skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px rgba(25,43,39,.08);
+}
+@media (hover:hover) and (pointer:fine) {
+  .hero-visual:hover .real-project-card {
+    transform: translateZ(34px) rotateX(1deg) rotateY(-1deg);
+  }
+  .hero-visual:hover .portrait-stamp {
+    transform: translateZ(52px) translateY(-8px) rotateY(1deg);
+  }
+}
+@media (max-width: 640px) {
+  .hero-visual { perspective: 800px; }
+  .real-project-card,
+  .portrait-stamp { transform: none; box-shadow: 0 18px 45px rgba(25,43,39,.14); }
+  .featured-project-card { box-shadow: 0 18px 45px rgba(25,43,39,.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .real-project-card,
+  .portrait-stamp,
+  .dashboard-suite-card,
+  .technical-card,
+  .skill-card,
+  .credential {
+    transform: none !important;
+    transition: none !important;
+  }
+}

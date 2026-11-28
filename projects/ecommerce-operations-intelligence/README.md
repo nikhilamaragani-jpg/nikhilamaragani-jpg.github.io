@@ -144,6 +144,14 @@ Supporting files:
 
 The standalone repository contains the reproducible Python build, SQL modules, derived dashboard outputs, Power BI specification and QA documentation.
 
+## Excel companion
+
+- [`excel/README.md`](excel/README.md) documents workbook construction, formula patterns, reconciliation rules, charts, filters, tables, and refresh steps.
+- [`excel/monthly-aggregates.csv`](excel/monthly-aggregates.csv) exports the existing source-backed month-level aggregate table.
+- [`excel/category-aggregates.csv`](excel/category-aggregates.csv) exports existing top-category aggregates.
+
+These files preserve the published aggregate grain. They do not reconstruct order-level Olist records or introduce synthetic values. A native workbook refresh requires the original source CSVs, and the existing raw-source guide remains authoritative.
+
 ## Project status
 
 The interactive portfolio dashboard is published. The native Power BI build specification, DAX layer and QA framework are prepared for Power BI Desktop validation.
